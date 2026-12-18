@@ -36,8 +36,8 @@ def allocate(observations, cutoff):
         aligned = [series[day] for day in dates]
         if len(set(aligned)) == 1:
             screened[name] = "constant after alignment"
-        elif any(abs(correlation(aligned, other)) >= .95 for other in retained.values()):
-            screened[name] = "correlated with an earlier retained strategy"
+        elif any(correlation(aligned, other) >= .95 for other in retained.values()):
+            screened[name] = "positively correlated with an earlier retained strategy"
         else:
             retained[name] = aligned
     if not 2 <= len(retained) <= 5:

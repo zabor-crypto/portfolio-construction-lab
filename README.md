@@ -7,6 +7,10 @@ python3 portfolio_demo.py
 python3 -m unittest -v
 ```
 
-The example aligns dates through a decision cutoff, screens sparse and constant series, and keeps one representative from highly correlated series. It searches a small grid of fully invested, long-only weights and selects the minimum sample variance under per-strategy caps. The output includes the screened names, aligned dates, weights and sample concentration. The grid is explicit so the full feasibility check and tie break can be reviewed by hand.
+The example aligns dates through a decision cutoff and screens sparse and constant series. It considers names in alphabetical order and drops a candidate when its Pearson correlation with a retained series is at least 0.95. The earlier name stays as the representative. Negatively correlated series remain eligible as potential hedges.
 
-The example demonstrates data alignment and constraint handling on the supplied synthetic observations. Sample variance is an in-sample diagnostic. Market performance and client systems are outside this example's scope.
+It searches a grid of fully invested, long-only weights from 20% to 60% per strategy in 10-point increments. The lowest sample variance wins, with ties resolved by the first weight tuple in name order. The output lists the screened names, aligned dates, weights and weight concentration.
+
+The fixture has six synthetic dates. The same aligned observations determine both the weights and the reported sample variance. This example covers alignment and constraint handling. Market performance and client systems are outside its scope.
+
+No license has been specified for this repository.
